@@ -1,0 +1,12 @@
+services:
+  test-mongodb:
+    image: mongo:7
+    network_mode: host
+    command: mongod --port 27018
+    tmpfs:
+      - /data/db
+
+  test-redis:
+    image: redis:7-alpine
+    network_mode: host
+    command: redis-server --port 6380

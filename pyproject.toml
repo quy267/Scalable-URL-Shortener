@@ -1,0 +1,58 @@
+[project]
+name = "scalable-url-shortener"
+version = "0.1.0"
+description = "High-scale URL shortener with analytics, auth, and clean architecture"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.115.0",
+    "uvicorn[standard]>=0.30.0",
+    "motor>=3.6.0",
+    "redis[hiredis]>=5.2.0",
+    "celery[redis]>=5.4.0",
+    "PyJWT>=2.9.0",
+    "bcrypt>=4.2.0",
+    "pydantic-settings>=2.6.0",
+    "pydantic[email]>=2.10.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3.0",
+    "pytest-asyncio>=0.24.0",
+    "pytest-cov>=6.0.0",
+    "httpx>=0.28.0",
+    "ruff>=0.8.0",
+]
+
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+addopts = "--strict-markers -v"
+markers = [
+    "unit: Unit tests (no external deps)",
+    "integration: Integration tests (requires MongoDB + Redis)",
+    "e2e: End-to-end API tests",
+]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "W"]
+
+[tool.coverage.run]
+source = ["src"]
+omit = ["src/__init__.py", "*/test_*"]
+
+[tool.coverage.report]
+fail_under = 90
+show_missing = true

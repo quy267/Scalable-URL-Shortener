@@ -1,0 +1,20 @@
+Metadata-Version: 2.4
+Name: scalable-url-shortener
+Version: 0.1.0
+Summary: High-scale URL shortener with analytics, auth, and clean architecture
+Requires-Python: >=3.11
+Requires-Dist: fastapi>=0.115.0
+Requires-Dist: uvicorn[standard]>=0.30.0
+Requires-Dist: motor>=3.6.0
+Requires-Dist: redis[hiredis]>=5.2.0
+Requires-Dist: celery[redis]>=5.4.0
+Requires-Dist: PyJWT>=2.9.0
+Requires-Dist: bcrypt>=4.2.0
+Requires-Dist: pydantic-settings>=2.6.0
+Requires-Dist: pydantic[email]>=2.10.0
+Provides-Extra: dev
+Requires-Dist: pytest>=8.3.0; extra == "dev"
+Requires-Dist: pytest-asyncio>=0.24.0; extra == "dev"
+Requires-Dist: pytest-cov>=6.0.0; extra == "dev"
+Requires-Dist: httpx>=0.28.0; extra == "dev"
+Requires-Dist: ruff>=0.8.0; extra == "dev"
